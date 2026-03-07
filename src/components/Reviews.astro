@@ -1,0 +1,77 @@
+---
+const testimonials = [
+  {
+    name: "Carol Gorman",
+    text: "I messaged on Sunday with a problem and Ciaran organised to look at my car Monday and problem diagnosed and all fixed on Tuesday. Very happy with the service and will definitely use this garage again. Anyone I met there was very friendly would highly recommend. Thank you",
+    rating: 5
+  },
+  {
+    name: "Millie Creasey",
+    text: "10/10. Cieran came to my home to service my car and the service all around i got was outstanding! Great communication, knowledge and commitment to his work and his customers is more than you can ask for! Would never trust anyone else with my car after my experience with CMC Services! Huge thank you to Cieran, highly recommend!",
+    rating: 5
+  },
+  {
+    name: "Gary Xander",
+    text: "Extremely good customer service for a very reasonable price. CMC Services saved me hundreds by visiting my house, diagnosing and fixing a problem with my car for a fraction of what the garage had quoted me. My car sailed through its MOT thanks to CMC Services.",
+    rating: 5
+  }
+];
+---
+
+<section id="reviews" class="pt-24 pb-10 px-6 lg:px-16 max-w-[1400px] mx-auto bg-brand-white scroll-mt-28">
+  
+  <div class="text-center mb-16 md:mb-20">
+    <div class="inline-flex items-center gap-3 text-brand-urgent font-black tracking-widest uppercase text-sm mb-6">
+      <span class="w-10 h-[3px] bg-brand-urgent rounded-full"></span>
+      Real Customer Feedback
+    </div>
+    <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-black uppercase tracking-tight mb-6 leading-[1.1]">
+      Trusted Across <span class="text-brand-blue">Sussex & Kent.</span>
+    </h2>
+    <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-medium leading-relaxed">
+      Don't just take our word for it. Here is what our community has to say about our garage and mobile mechanics.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {testimonials.map(review => (
+      <div class="relative bg-white border-2 border-gray-100 p-8 lg:p-10 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full z-10 overflow-hidden group">
+        
+        <svg class="absolute -top-4 -right-4 w-32 h-32 text-brand-blue opacity-5 transform group-hover:scale-110 transition-transform duration-500 -z-10" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+        </svg>
+
+        <div class="flex items-center gap-1 mb-6">
+          {[...Array(review.rating)].map(() => (
+            <svg class="w-6 h-6 text-brand-urgent" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          ))}
+        </div>
+
+        <p class="text-gray-600 font-medium leading-relaxed italic mb-8 flex-grow">
+          "{review.text}"
+        </p>
+
+        <div class="flex items-center gap-4 mt-auto pt-6 border-t border-gray-100">
+          <div class="w-12 h-12 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue font-black text-xl">
+            {review.name.charAt(0)}
+          </div>
+          <div>
+            <h4 class="font-black text-brand-black uppercase tracking-wide">{review.name}</h4>
+            <p class="text-xs font-bold tracking-widest text-brand-urgent uppercase">Verified Customer</p>
+          </div>
+        </div>
+        
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-16 text-center">
+    <p class="text-brand-black font-bold text-lg mb-6">Experience the CMC Services difference for yourself.</p>
+    <button type="button" class="btn-open-modal cursor-pointer inline-block bg-brand-blue text-brand-white px-10 py-4 rounded-xl font-black uppercase tracking-wide shadow-[0_6px_0_0_#1e3a8a] hover:bg-blue-700 active:shadow-none active:translate-y-1 transition-all">
+      Book Your Service
+    </button>
+  </div>
+
+</section>
