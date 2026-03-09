@@ -5,14 +5,14 @@ import Layout from '../layouts/Layout.astro';
 const contactHeroImage = "https://images.unsplash.com/photo-1504222490345-c075b6008014?q=80&w=1920&auto=format&fit=crop";
 ---
 
-<Layout title="Contact Us | CMC Services Wadhurst">
+<Layout title="Contact Us | CMC Services Ltd Wadhurst">
   
   <section class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-brand-black pt-28">
     
     <div class="absolute inset-0 z-0">
       <img 
         src="https://images.unsplash.com/photo-1504222490345-c075b6008014?q=80&w=1920&auto=format&fit=crop" 
-        alt="Contact CMC Services" 
+        alt="Contact CMC Services Ltd" 
         class="absolute inset-0 w-full h-full object-cover opacity-60 min-w-full min-h-full"
       />
       <div class="absolute inset-0 bg-brand-black/50 z-10"></div>
@@ -39,8 +39,8 @@ const contactHeroImage = "https://images.unsplash.com/photo-1504222490345-c075b6
               <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
             </div>
             <div>
-              <h4 class="font-black text-brand-black uppercase tracking-wide mb-1">Our Garage</h4>
-              <p class="text-gray-600 font-bold leading-tight">Ben Greggs Garage, Sparrows Green Rd, Wadhurst TN5 6ST</p>
+              <h4 class="font-black text-brand-black uppercase tracking-wide mb-1">Our Service Centre</h4>
+              <p class="text-gray-600 font-bold leading-tight">CMC Services Ltd, Sparrows Green Rd, Wadhurst TN5 6ST</p>
             </div>
           </div>
           
@@ -85,10 +85,14 @@ const contactHeroImage = "https://images.unsplash.com/photo-1504222490345-c075b6
             <input type="text" placeholder="VEHICLE REG *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue uppercase font-black" />
             <select required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold cursor-pointer">
               <option value="" disabled selected>SERVICE TYPE *</option>
-              <option value="wet-belt">WET BELT REPLACEMENT</option>
-              <option value="garage">GARAGE / MOT</option>
-              <option value="mobile">MOBILE MECHANIC</option>
-              <option value="recovery">24/7 RECOVERY</option>
+              <option value="" disabled selected>Select a problem...</option>
+            <option value="general">General Check-up / Servicing</option>
+            <option value="mot">MOT Preparation</option>
+            <option value="engine">Engine Diagnostics</option>
+            <option value="wet-belt">Wet Belt Replacement</option>
+            <option value="brakes">Brakes & Suspension</option>
+            <option value="recovery">Breakdown / Recovery</option>
+            <option value="other">Other</option>
             </select>
           </div>
           <textarea rows="4" placeholder="DESCRIBE THE ISSUE..." class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold w-full"></textarea>
