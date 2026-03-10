@@ -14,41 +14,41 @@
       </button>
     </div>
 
-    <form class="p-6 md:p-8 space-y-6 overflow-y-auto flex-grow custom-scrollbar">
+    <form id="whatsapp-booking-form" class="p-6 md:p-8 space-y-6 overflow-y-auto flex-grow custom-scrollbar">
       
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Vehicle Reg</label>
-          <input type="text" placeholder="e.g. AB12 CDE" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors uppercase" required>
+          <input id="wa-reg" type="text" placeholder="e.g. AB12 CDE" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors uppercase" required>
         </div>
         <div>
           <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Make & Model</label>
-          <input type="text" placeholder="e.g. Ford Transit" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
+          <input id="wa-make" type="text" placeholder="e.g. Ford Transit" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Type of Issue</label>
-          <select class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium appearance-none" required>
+          <select id="wa-issue" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium appearance-none" required>
             <option value="" disabled selected>Select a problem...</option>
-            <option value="general">General Check-up / Servicing</option>
-            <option value="mot">MOT Preparation</option>
-            <option value="engine">Engine Diagnostics</option>
-            <option value="wet-belt">Wet Belt Replacement</option>
-            <option value="brakes">Brakes & Suspension</option>
-            <option value="recovery">Breakdown / Recovery</option>
-            <option value="other">Other</option>
+            <option value="General Check-up / Servicing">General Check-up / Servicing</option>
+            <option value="MOT Services">MOT Services</option>
+            <option value="Engine Diagnostics">Engine Diagnostics</option>
+            <option value="Wet Belt Replacement">Wet Belt Replacement</option>
+            <option value="Brakes & Suspension">Brakes & Suspension</option>
+            <option value="Breakdown / Recovery">Breakdown / Recovery</option>
+            <option value="Other">Other</option>
           </select>
         </div>
         <div>
           <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Happening Since?</label>
-          <select class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium appearance-none" required>
+          <select id="wa-duration" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium appearance-none" required>
             <option value="" disabled selected>Select duration...</option>
-            <option value="emergency">Emergency / Just Happened</option>
-            <option value="days">A few days ago</option>
-            <option value="weeks">A few weeks ago</option>
-            <option value="routine">Routine Booking</option>
+            <option value="Emergency / Just Happened">Emergency / Just Happened</option>
+            <option value="A few days ago">A few days ago</option>
+            <option value="A few weeks ago">A few weeks ago</option>
+            <option value="Routine Booking">Routine Booking</option>
           </select>
         </div>
       </div>
@@ -56,16 +56,16 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Your Name</label>
-          <input type="text" placeholder="John Doe" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
+          <input id="wa-name" type="text" placeholder="John Doe" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
         </div>
         <div>
           <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Phone Number</label>
-          <input type="tel" placeholder="07123 456789" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
+          <input id="wa-phone" type="tel" placeholder="07123 456789" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
         </div>
       </div>
 
       <div class="pt-4 pb-4">
-        <button type="submit" class="w-full bg-brand-urgent text-brand-white text-xl font-black uppercase tracking-widest py-4 rounded-xl shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all hover:bg-orange-600">
+        <button type="submit" class="w-full cursor-pointer bg-brand-urgent text-brand-white text-xl font-black uppercase tracking-widest py-4 rounded-xl shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all hover:bg-orange-600">
           Request Quote / Booking
         </button>
       </div>
@@ -78,6 +78,9 @@
   const modalContent = document.getElementById('modal-content');
   const closeBtn = document.getElementById('close-modal-btn');
   const openBtns = document.querySelectorAll('.btn-open-modal');
+  
+  // Cast the form as an HTMLFormElement so TypeScript knows it has a .reset() method
+  const waForm = document.getElementById('whatsapp-booking-form') as HTMLFormElement;
 
   function openModal() {
     modal?.classList.remove('opacity-0', 'pointer-events-none');
@@ -97,5 +100,36 @@
   closeBtn?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
+  });
+
+  // Handle WhatsApp Form Submission
+  waForm?.addEventListener('submit', (e) => {
+    e.preventDefault(); // Stop the page from refreshing
+
+    // Grab all the values and tell TypeScript what kind of elements they are
+    const reg = (document.getElementById('wa-reg') as HTMLInputElement)?.value || '';
+    const make = (document.getElementById('wa-make') as HTMLInputElement)?.value || '';
+    const issue = (document.getElementById('wa-issue') as HTMLSelectElement)?.value || '';
+    const duration = (document.getElementById('wa-duration') as HTMLSelectElement)?.value || '';
+    const name = (document.getElementById('wa-name') as HTMLInputElement)?.value || '';
+    const phone = (document.getElementById('wa-phone') as HTMLInputElement)?.value || '';
+
+    // Write the raw message with standard newlines (\n)
+    const rawMessage = `*Website Booking Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Make & Model:* ${make}\n*Issue:* ${issue}\n*Happening Since:* ${duration}`;
+
+    // encodeURIComponent translates \n, spaces, and the & symbol into a web-safe URL format
+    const encodedMessage = encodeURIComponent(rawMessage);
+
+    const whatsappNumber = "447342958605";
+    
+    // Create the final URL
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    // Open WhatsApp in a new tab
+    window.open(whatsappURL, '_blank');
+
+    // Close the modal and clear the form
+    closeModal();
+    waForm.reset();
   });
 </script>

@@ -76,26 +76,25 @@ const contactHeroImage = "https://images.unsplash.com/photo-1504222490345-c075b6
         <h2 class="text-3xl font-black text-brand-dark-blue mb-2 uppercase italic">Book a Check-Up</h2>
         <p class="text-gray-600 mb-8 font-medium border-l-4 border-brand-blue pl-4">Tell us your issue and we'll be in touch.</p>
         
-        <form class="space-y-6">
+        <form id="contact-whatsapp-form" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <input type="text" placeholder="FULL NAME *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold shadow-sm" />
-            <input type="tel" placeholder="PHONE NUMBER *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold shadow-sm" />
+            <input id="contact-name" type="text" placeholder="FULL NAME *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold shadow-sm" />
+            <input id="contact-phone" type="tel" placeholder="PHONE NUMBER *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold shadow-sm" />
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <input type="text" placeholder="VEHICLE REG *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue uppercase font-black" />
-            <select required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold cursor-pointer">
+            <input id="contact-reg" type="text" placeholder="VEHICLE REG *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue uppercase font-black" />
+            <select id="contact-service" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold cursor-pointer">
               <option value="" disabled selected>SERVICE TYPE *</option>
-              <option value="" disabled selected>Select a problem...</option>
-            <option value="general">General Check-up / Servicing</option>
-            <option value="mot">MOT Preparation</option>
-            <option value="engine">Engine Diagnostics</option>
-            <option value="wet-belt">Wet Belt Replacement</option>
-            <option value="brakes">Brakes & Suspension</option>
-            <option value="recovery">Breakdown / Recovery</option>
-            <option value="other">Other</option>
+              <option value="General Check-up / Servicing">General Check-up / Servicing</option>
+              <option value="MOT Services">MOT Services</option>
+              <option value="Engine Diagnostics">Engine Diagnostics</option>
+              <option value="Wet Belt Replacement">Wet Belt Replacement</option>
+              <option value="Brakes & Suspension">Brakes & Suspension</option>
+              <option value="Breakdown / Recovery">Breakdown / Recovery</option>
+              <option value="Other">Other</option>
             </select>
           </div>
-          <textarea rows="4" placeholder="DESCRIBE THE ISSUE..." class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold w-full"></textarea>
+          <textarea id="contact-desc" rows="4" placeholder="DESCRIBE THE ISSUE..." required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold w-full"></textarea>
           <button type="submit" class="w-full cursor-pointer bg-brand-blue text-brand-white text-2xl font-black uppercase tracking-widest py-5 rounded-xl shadow-[0_8px_0_0_#1e3a8a] active:shadow-none active:translate-y-2 transition-all hover:bg-blue-700">
             Submit Booking Request
           </button>
@@ -104,4 +103,37 @@ const contactHeroImage = "https://images.unsplash.com/photo-1504222490345-c075b6
 
     </div>
   </section>
+
+  <script>
+  // Cast the form to HTMLFormElement for TypeScript
+  const contactForm = document.getElementById('contact-whatsapp-form') as HTMLFormElement;
+
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault(); // Prevent standard page reload
+
+    // Grab all values using TypeScript casting
+    const name = (document.getElementById('contact-name') as HTMLInputElement)?.value || '';
+    const phone = (document.getElementById('contact-phone') as HTMLInputElement)?.value || '';
+    const reg = (document.getElementById('contact-reg') as HTMLInputElement)?.value || '';
+    const service = (document.getElementById('contact-service') as HTMLSelectElement)?.value || '';
+    const desc = (document.getElementById('contact-desc') as HTMLTextAreaElement)?.value || '';
+
+    // Format the message
+    const rawMessage = `*Website Booking Request— Contact*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Service Required:* ${service}\n\n*Issue Description:*\n${desc}`;
+
+    // Safely encode the message for the URL
+    const encodedMessage = encodeURIComponent(rawMessage);
+
+    const whatsappNumber = "447342958605";
+    
+    // Create the final URL
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    // Open WhatsApp in a new tab
+    window.open(whatsappURL, '_blank');
+
+    // Clear the form
+    contactForm.reset();
+  });
+</script>
 </Layout>
