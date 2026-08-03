@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="404: Page Not Found | CMC Services Ltd"
+  description="The page you are looking for has been moved or no longer exists."
+  noindex={true}
+>
+  <section class="min-h-[70vh] flex items-center justify-center px-6 py-24 bg-slate-50 relative overflow-hidden">
+    <!-- Subtle mechanical dot grid background -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 24px 24px;"></div>
+    
+    <div class="max-w-2xl mx-auto text-center relative z-10">
+      <h1 class="text-9xl md:text-[150px] font-black text-brand-dark-blue mb-4 leading-none tracking-tighter" style="text-shadow: 6px 6px 0px #ea580c;">
+        404
+      </h1>
+      
+      <h2 class="text-3xl md:text-4xl font-black text-brand-black mb-6 uppercase tracking-tight">
+        Looks like this page broke down
+      </h2>
+      
+      <p class="text-lg md:text-xl text-slate-600 mb-10 font-bold max-w-lg mx-auto">
+        We couldn't find the page you were looking for. It might have been towed away, deleted, or the URL has a typo.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <a href="/" class="w-full sm:w-auto text-center bg-brand-blue text-brand-white text-xl font-black uppercase tracking-widest px-10 py-5 rounded-xl shadow-[0_8px_0_0_#1e3a8a] active:shadow-none active:translate-y-2 transition-all hover:bg-blue-700">
+          Back to Home
+        </a>
+        <a href="/contact" class="w-full sm:w-auto text-center bg-slate-200 text-brand-dark-blue text-xl font-black uppercase tracking-widest px-10 py-5 rounded-xl shadow-[0_8px_0_0_#cbd5e1] active:shadow-none active:translate-y-2 transition-all hover:bg-slate-300">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

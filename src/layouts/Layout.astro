@@ -7,9 +7,11 @@ import Footer from '../components/Footer.astro';
 interface Props {
     title: string;
     description?: string;
+    noindex?: boolean; // Added this optional toggle
 }
 
-const { title, description = "CMC Services Ltd offers expert garage services, engine diagnostics, and 24/7 recovery based in Wadhurst." } = Astro.props;
+// Set noindex to false by default so normal pages are always indexed
+const { title, description = "CMC Services Ltd offers expert garage services, engine diagnostics, and 24/7 recovery based in Wadhurst.", noindex = false } = Astro.props;
 
 // Local Business Schema Object for Google SEO
 const schema = {
@@ -40,6 +42,9 @@ const schema = {
         
         <title>{title}</title>
         <meta name="description" content={description} />
+
+        <!-- Conditionally render the noindex tag if the page requests it -->
+        {noindex && <meta name="robots" content="noindex, nofollow" />}
 
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     </head>
