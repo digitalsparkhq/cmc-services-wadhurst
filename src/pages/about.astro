@@ -1,35 +1,31 @@
 ---
 import Layout from '../layouts/Layout.astro';
-// FIX: We rename the import to 'AboutSection' to avoid the naming collision
-import AboutSection from '../components/About.astro'; 
-
-const aboutHeroImage = "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?q=80&w=1920&auto=format&fit=crop";
+import AboutSection from '../components/About.astro';
 ---
 
-<Layout title="About CMC Services Ltd | Expert Mechanics in Wadhurst"
-description="Operating out of Wadhurst, CMC Services Ltd handles complex mechanical jobs, engine rebuilds, and advanced diagnostics. Discover why other mechanics trust us."
+<Layout
+  title="About CMC Services Ltd | Mechanics, Recovery & Scrap Buyers"
+  description="Based in Wadhurst, CMC Services Ltd delivers expert mechanics & repairs, 24/7 vehicle recovery & transport, and buys used or scrap cars across Sussex & Kent."
 >
-  
-  <section class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-brand-black pt-28">
-    
-    <div class="absolute inset-0 z-0">
-      <img 
-        src={aboutHeroImage} 
-        alt="CMC Services Ltd Workshop" 
-        class="w-full h-full object-cover opacity-80"
+
+  <section class="relative w-full min-h-[460px] md:min-h-[500px] flex items-center justify-center bg-brand-black pt-32 pb-16">
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="/images/scrap-recovery-dusk.jpeg"
+        alt="CMC Services Ltd workshop exterior and recovery truck at dusk in Wadhurst"
+        class="w-full h-full object-cover object-[50%_58%] opacity-60"
       />
-      <div class="absolute inset-0 bg-brand-black/75 z-10"></div>
+      <div class="absolute inset-0 bg-brand-black/60 z-10"></div>
     </div>
 
-    <div class="relative z-20 text-center px-6 max-w-4xl mx-auto mt-10">
+    <div class="relative z-20 text-center px-6 max-w-4xl mx-auto">
       <h1 class="text-5xl md:text-7xl font-black text-brand-white uppercase tracking-tight mb-6 drop-shadow-lg">
         Behind The <span class="text-brand-urgent">Wrenches.</span>
       </h1>
       <p class="text-xl md:text-2xl text-brand-white font-medium leading-relaxed drop-shadow-md">
-        The team keeping Sussex & Kent moving, 24 hours a day, 7 days a week.
+        Keeping Sussex &amp; Kent moving with mechanics, 24/7 recovery, and used or scrap vehicle buying.
       </p>
     </div>
-    
   </section>
 
   <AboutSection />

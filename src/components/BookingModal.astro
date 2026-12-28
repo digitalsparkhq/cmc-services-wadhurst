@@ -1,49 +1,52 @@
 ---
 ---
 <div id="booking-modal" class="fixed inset-0 z-[110] flex items-center justify-center px-4 py-6 opacity-0 pointer-events-none transition-opacity duration-300 bg-brand-black/80 backdrop-blur-sm">
-  
+
   <div class="bg-brand-white w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden transform scale-95 transition-transform duration-300" id="modal-content">
-    
+
     <div class="bg-brand-dark-blue px-6 py-4 flex justify-between items-center flex-shrink-0">
-      <h3 class="text-xl md:text-2xl font-black text-brand-white uppercase italic tracking-wide">Book a Check-Up</h3>
-      
-      <button id="close-modal-btn" type="button" class="cursor-pointer text-brand-white hover:text-brand-urgent hover:scale-110 transition-all p-1">
+      <h3 id="modal-title" class="text-xl md:text-2xl font-black text-brand-white uppercase italic tracking-wide">Book a Service / Quote</h3>
+
+      <button id="close-modal-btn" type="button" aria-label="Close booking form" class="cursor-pointer text-brand-white hover:text-brand-urgent hover:scale-110 transition-all p-1">
         <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
 
-    <form id="whatsapp-booking-form" class="p-6 md:p-8 space-y-6 overflow-y-auto flex-grow custom-scrollbar">
-      
+    <form id="whatsapp-booking-form" class="p-6 md:p-8 space-y-6 overflow-y-auto flex-grow">
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Vehicle Reg</label>
+          <label for="wa-reg" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Vehicle Reg</label>
           <input id="wa-reg" type="text" placeholder="e.g. AB12 CDE" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors uppercase" required>
         </div>
         <div>
-          <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Make & Model</label>
+          <label for="wa-make" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Make &amp; Model</label>
           <input id="wa-make" type="text" placeholder="e.g. Ford Transit" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Type of Issue</label>
-          <select id="wa-issue" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium appearance-none" required>
-            <option value="" disabled selected>Select a problem...</option>
+          <label for="wa-issue" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Service Needed</label>
+          <select id="wa-issue" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium" required>
+            <option value="" disabled selected>Select a service...</option>
             <option value="General Check-up / Servicing">General Check-up / Servicing</option>
             <option value="MOT Services">MOT Services</option>
             <option value="Engine Diagnostics">Engine Diagnostics</option>
             <option value="Wet Belt Replacement">Wet Belt Replacement</option>
             <option value="Brakes & Suspension">Brakes & Suspension</option>
-            <option value="Breakdown / Recovery">Breakdown / Recovery</option>
+            <option value="Clutches & Mechanical Repairs">Clutches &amp; Mechanical Repairs</option>
+            <option value="Transporter / 24/7 Recovery">Transporter / 24/7 Recovery</option>
+            <option value="Sell / Scrap My Vehicle">Sell / Scrap My Vehicle</option>
             <option value="Other">Other</option>
           </select>
         </div>
-        <div>
-          <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Happening Since?</label>
-          <select id="wa-duration" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium appearance-none" required>
+
+        <div id="wa-duration-group">
+          <label for="wa-duration" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Happening Since?</label>
+          <select id="wa-duration" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium" required>
             <option value="" disabled selected>Select duration...</option>
             <option value="Emergency / Just Happened">Emergency / Just Happened</option>
             <option value="A few days ago">A few days ago</option>
@@ -51,21 +54,51 @@
             <option value="Routine Booking">Routine Booking</option>
           </select>
         </div>
+
+        <div id="wa-postcode-group" class="hidden">
+          <label for="wa-postcode" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Collection Postcode</label>
+          <input id="wa-postcode" type="text" placeholder="e.g. TN5 6ST" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors uppercase">
+        </div>
+      </div>
+
+      <!-- Conditional Scrap / Used Vehicle Fields -->
+      <div id="wa-scrap-group" class="hidden">
+        <label for="wa-condition" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Vehicle Condition</label>
+        <select id="wa-condition" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors font-medium">
+          <option value="" disabled selected>Select condition...</option>
+          <option value="Runner – With MOT">Runner – With MOT</option>
+          <option value="Runner – No MOT / Failed MOT">Runner – No MOT / Failed MOT</option>
+          <option value="Non-Runner – With MOT">Non-Runner – With MOT</option>
+          <option value="Non-Runner – No MOT">Non-Runner – No MOT</option>
+          <option value="Accident Damaged / Project">Accident Damaged / Project</option>
+        </select>
+      </div>
+
+      <!-- Conditional Recovery / Transport Fields -->
+      <div id="wa-recovery-group" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="wa-pickup" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Pickup Postcode / Area</label>
+          <input id="wa-pickup" type="text" placeholder="e.g. Wadhurst TN5" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors">
+        </div>
+        <div>
+          <label for="wa-dropoff" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Drop-off Postcode / Area</label>
+          <input id="wa-dropoff" type="text" placeholder="e.g. Tunbridge Wells" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors">
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Your Name</label>
+          <label for="wa-name" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Your Name</label>
           <input id="wa-name" type="text" placeholder="John Doe" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
         </div>
         <div>
-          <label class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Phone Number</label>
+          <label for="wa-phone" class="block text-sm font-bold text-brand-black mb-2 uppercase tracking-wide">Phone Number</label>
           <input id="wa-phone" type="tel" placeholder="07123 456789" class="w-full bg-slate-100 border-2 border-slate-200 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-blue focus:bg-white transition-colors" required>
         </div>
       </div>
 
-      <div class="pt-4 pb-4">
-        <button type="submit" class="w-full cursor-pointer bg-brand-urgent text-brand-white text-xl font-black uppercase tracking-widest py-4 rounded-xl shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all hover:bg-orange-600">
+      <div class="pt-2 pb-2">
+        <button id="modal-submit-btn" type="submit" class="w-full cursor-pointer bg-brand-urgent text-brand-white text-xl font-black uppercase tracking-widest py-4 rounded-xl shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all hover:bg-orange-600">
           Request Quote / Booking
         </button>
       </div>
@@ -76,13 +109,62 @@
 <script>
   const modal = document.getElementById('booking-modal');
   const modalContent = document.getElementById('modal-content');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSubmitBtn = document.getElementById('modal-submit-btn');
   const closeBtn = document.getElementById('close-modal-btn');
   const openBtns = document.querySelectorAll('.btn-open-modal');
-  
-  // Cast the form as an HTMLFormElement so TypeScript knows it has a .reset() method
-  const waForm = document.getElementById('whatsapp-booking-form') as HTMLFormElement;
+  const waForm = document.getElementById('whatsapp-booking-form') as HTMLFormElement | null;
 
-  function openModal() {
+  const issueSelect = document.getElementById('wa-issue') as HTMLSelectElement | null;
+  const durationGroup = document.getElementById('wa-duration-group');
+  const durationSelect = document.getElementById('wa-duration') as HTMLSelectElement | null;
+  const postcodeGroup = document.getElementById('wa-postcode-group');
+  const postcodeInput = document.getElementById('wa-postcode') as HTMLInputElement | null;
+  const scrapGroup = document.getElementById('wa-scrap-group');
+  const conditionSelect = document.getElementById('wa-condition') as HTMLSelectElement | null;
+  const recoveryGroup = document.getElementById('wa-recovery-group');
+  const pickupInput = document.getElementById('wa-pickup') as HTMLInputElement | null;
+  const dropoffInput = document.getElementById('wa-dropoff') as HTMLInputElement | null;
+
+  function updateModalFields() {
+    const value = issueSelect?.value || '';
+    const isScrap = value === 'Sell / Scrap My Vehicle';
+    const isRecovery = value === 'Transporter / 24/7 Recovery';
+
+    durationGroup?.classList.toggle('hidden', isScrap);
+    if (durationSelect) durationSelect.required = !isScrap;
+
+    postcodeGroup?.classList.toggle('hidden', !isScrap);
+    if (postcodeInput) postcodeInput.required = isScrap;
+
+    scrapGroup?.classList.toggle('hidden', !isScrap);
+    if (conditionSelect) conditionSelect.required = isScrap;
+
+    recoveryGroup?.classList.toggle('hidden', !isRecovery);
+    if (pickupInput) pickupInput.required = isRecovery;
+    if (dropoffInput) dropoffInput.required = false;
+
+    if (modalTitle) {
+      modalTitle.textContent = isScrap
+        ? 'Sell / Scrap Quote'
+        : isRecovery
+          ? 'Recovery / Transport Quote'
+          : 'Book a Service / Quote';
+    }
+    if (modalSubmitBtn) {
+      modalSubmitBtn.textContent = isScrap
+        ? 'Send Valuation Request'
+        : isRecovery
+          ? 'Request Recovery / Transport'
+          : 'Request Quote / Booking';
+    }
+  }
+
+  function openModal(presetService?: string | null) {
+    if (presetService && issueSelect) {
+      issueSelect.value = presetService;
+    }
+    updateModalFields();
     modal?.classList.remove('opacity-0', 'pointer-events-none');
     modalContent?.classList.remove('scale-95');
     modalContent?.classList.add('scale-100');
@@ -96,40 +178,54 @@
     document.body.classList.remove('overflow-hidden');
   }
 
-  openBtns.forEach(btn => btn.addEventListener('click', openModal));
+  issueSelect?.addEventListener('change', updateModalFields);
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openModal(btn.getAttribute('data-service'));
+    });
+  });
+
   closeBtn?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal?.classList.contains('pointer-events-none')) {
+      closeModal();
+    }
+  });
 
-  // Handle WhatsApp Form Submission
   waForm?.addEventListener('submit', (e) => {
-    e.preventDefault(); // Stop the page from refreshing
+    e.preventDefault();
 
-    // Grab all the values and tell TypeScript what kind of elements they are
-    const reg = (document.getElementById('wa-reg') as HTMLInputElement)?.value || '';
-    const make = (document.getElementById('wa-make') as HTMLInputElement)?.value || '';
-    const issue = (document.getElementById('wa-issue') as HTMLSelectElement)?.value || '';
-    const duration = (document.getElementById('wa-duration') as HTMLSelectElement)?.value || '';
-    const name = (document.getElementById('wa-name') as HTMLInputElement)?.value || '';
-    const phone = (document.getElementById('wa-phone') as HTMLInputElement)?.value || '';
+    const reg = (document.getElementById('wa-reg') as HTMLInputElement | null)?.value || '';
+    const make = (document.getElementById('wa-make') as HTMLInputElement | null)?.value || '';
+    const issue = issueSelect?.value || '';
+    const name = (document.getElementById('wa-name') as HTMLInputElement | null)?.value || '';
+    const phone = (document.getElementById('wa-phone') as HTMLInputElement | null)?.value || '';
 
-    // Write the raw message with standard newlines (\n)
-    const rawMessage = `*Website Booking Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Make & Model:* ${make}\n*Issue:* ${issue}\n*Happening Since:* ${duration}`;
+    let rawMessage = '';
 
-    // encodeURIComponent translates \n, spaces, and the & symbol into a web-safe URL format
-    const encodedMessage = encodeURIComponent(rawMessage);
+    if (issue === 'Sell / Scrap My Vehicle') {
+      const postcode = postcodeInput?.value || '';
+      const condition = conditionSelect?.value || '';
+      rawMessage = `*Scrap / Used Vehicle Valuation Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Make & Model:* ${make}\n*Condition:* ${condition}\n*Collection Postcode:* ${postcode}`;
+    } else if (issue === 'Transporter / 24/7 Recovery') {
+      const duration = durationSelect?.value || '';
+      const pickup = pickupInput?.value || '';
+      const dropoff = dropoffInput?.value || 'To be confirmed';
+      rawMessage = `*Recovery / Transport Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Make & Model:* ${make}\n*Urgency:* ${duration}\n*Pickup:* ${pickup}\n*Drop-off:* ${dropoff}`;
+    } else {
+      const duration = durationSelect?.value || '';
+      rawMessage = `*Website Booking Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Make & Model:* ${make}\n*Service:* ${issue}\n*Happening Since:* ${duration}`;
+    }
 
-    const whatsappNumber = "447342958605";
-    
-    // Create the final URL
-    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-
-    // Open WhatsApp in a new tab
+    const whatsappURL = `https://wa.me/447342958605?text=${encodeURIComponent(rawMessage)}`;
     window.open(whatsappURL, '_blank');
 
-    // Close the modal and clear the form
     closeModal();
     waForm.reset();
+    updateModalFields();
   });
 </script>

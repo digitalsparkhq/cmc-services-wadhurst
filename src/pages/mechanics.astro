@@ -1,0 +1,281 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    title: "General Servicing",
+    serviceValue: "General Check-up / Servicing",
+    desc: "Routine oil, filter, fluid, and safety checks tailored to your vehicle's mileage and manufacturer guidelines—at our Wadhurst garage or mobile at your home.",
+    points: ["Oil & filter changes", "Interim & full servicing", "Fluid & safety inspections"]
+  },
+  {
+    title: "MOT Services",
+    serviceValue: "MOT Services",
+    desc: "We handle the full process from start to finish: pre-MOT checks, carrying out any needed repairs, and putting your vehicle through its test at a trusted MOT centre.",
+    points: ["Pre-MOT checks & prep", "MOT failure repairs", "Full drop-off & test handling"]
+  },
+  {
+    title: "Engine Diagnostics",
+    serviceValue: "Engine Diagnostics",
+    desc: "Structured fault-finding and electrical diagnostics for warning lights, limp mode, starting problems, and tricky intermittent issues.",
+    points: ["Warning light fault codes", "Electrical & sensor testing", "Complex fault tracing"]
+  },
+  {
+    title: "Wet Belt Replacement",
+    serviceValue: "Wet Belt Replacement",
+    desc: "Careful timing and wet belt replacement for EcoBoost and high-demand engines, carried out cleanly with correct locking tools and fresh oil & filter.",
+    points: ["EcoBoost & wet belt kits", "Oil strainer & sump inspection", "Accurate timing lock-up"]
+  },
+  {
+    title: "Brakes & Suspension",
+    serviceValue: "Brakes & Suspension",
+    desc: "Pads, discs, calipers, springs, shock absorbers, and arms inspected and fitted so your car stops straight and handles safely.",
+    points: ["Brake pads, discs & fluid", "Coil springs & shock absorbers", "Bushes, arms & MOT repairs"]
+  },
+  {
+    title: "Clutches & Mechanical Repairs",
+    serviceValue: "Clutches & Mechanical Repairs",
+    desc: "From worn clutches and dual-mass flywheels to larger engine work, cooling faults, and mechanical jobs that need proper workshop tooling.",
+    points: ["Clutch & flywheel replacement", "Timing belts & water pumps", "General engine & chassis repairs"]
+  }
+];
+
+const workshopPhotos = [
+  {
+    src: "/images/gallery5.jpeg",
+    alt: "Brand new Ford wet belt installed by CMC Services Ltd in Wadhurst",
+    caption: "Wet Belt Replacement"
+  },
+  {
+    src: "/images/gallery1.jpg",
+    alt: "Camshaft and timing belt inspection at CMC Services Ltd",
+    caption: "Timing & Engine Work"
+  },
+  {
+    src: "/images/gallery3.jpeg",
+    alt: "New Blue Print clutch assembly installed by CMC Services Ltd",
+    caption: "Clutch & Transmission Work"
+  }
+];
+---
+
+<Layout
+  title="Mechanics & Car Repairs Wadhurst | CMC Services Ltd"
+  description="Workshop and mobile mechanics in Wadhurst serving Sussex & Kent. General servicing, MOT prep, engine diagnostics, wet belt replacement, brakes & clutches."
+>
+
+  <!-- Hero (locked to match recovery & scrap-cars height on desktop) -->
+  <section class="relative w-full min-h-[580px] md:min-h-[620px] flex items-center bg-brand-black pt-32 lg:pt-36 pb-14 lg:pb-16">
+    <div class="absolute inset-0 z-0 overflow-hidden bg-brand-black">
+      <img
+        src="/images/gallery1.jpg"
+        alt=""
+        aria-hidden="true"
+        class="w-full h-full object-cover object-center opacity-20 blur-[2px] scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-black via-brand-black/92 to-brand-dark-blue/80"></div>
+    </div>
+
+    <div class="relative z-20 max-w-[1400px] mx-auto w-full px-6 lg:px-16">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 max-w-2xl">
+          <div class="inline-block bg-brand-urgent text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest mb-5 shadow-xl">
+            Workshop HQ &bull; Mobile Mechanics
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.06] mb-5">
+            Mechanics &amp; <span class="text-brand-blue">Repairs</span>
+          </h1>
+          <p class="text-lg md:text-xl text-gray-200 font-medium leading-relaxed border-l-4 border-brand-urgent pl-5 mb-8">
+            Reliable garage servicing, diagnostics, and mechanical repairs from our Wadhurst workshop—plus mobile call-outs across Sussex &amp; Kent.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              type="button"
+              data-service="General Check-up / Servicing"
+              class="btn-open-modal cursor-pointer bg-brand-blue hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-black uppercase tracking-wide shadow-[0_6px_0_0_#1e3a8a] active:shadow-none active:translate-y-1 transition-all"
+            >
+              Book a Check-Up
+            </button>
+            <a
+              href="tel:07342958605"
+              class="bg-brand-urgent hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-black uppercase tracking-wide text-center shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all"
+            >
+              Call 07342 958605
+            </a>
+          </div>
+        </div>
+
+        <!-- Crisp framed photo card (prevents zooming/stretching portrait engine shot) -->
+        <div class="lg:col-span-5 flex lg:justify-end">
+          <div class="w-full max-w-[300px] lg:max-w-[310px] rounded-3xl overflow-hidden border-4 border-white/20 shadow-2xl bg-slate-900 aspect-[4/5]">
+            <img
+              src="/images/gallery5.jpeg"
+              alt="Brand new Ford wet belt fitted by CMC Services Ltd in Wadhurst"
+              class="w-full h-full object-cover object-center [transform:translateZ(0)]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="py-24 px-6 lg:px-16 max-w-[1400px] mx-auto bg-brand-white">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-3 text-brand-urgent font-black tracking-widest uppercase text-sm mb-4">
+        <span class="w-10 h-[3px] bg-brand-urgent rounded-full"></span>
+        Full Mechanical Support
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-brand-black uppercase tracking-tight mb-4">
+        What We <span class="text-brand-blue">Repair &amp; Service</span>
+      </h2>
+      <p class="text-gray-600 font-medium text-lg">
+        Clear diagnostics, straightforward advice, and quality parts—whether it's routine maintenance or a bigger workshop job.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {services.map((service) => (
+        <div class="bg-white border-2 border-gray-100 hover:border-brand-blue rounded-3xl p-8 flex flex-col h-full shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <h3 class="text-2xl font-black text-brand-black uppercase tracking-wide mb-3">{service.title}</h3>
+          <p class="text-gray-600 font-medium leading-relaxed mb-6">{service.desc}</p>
+          <ul class="space-y-2.5 mb-8 flex-grow">
+            {service.points.map((point) => (
+              <li class="flex items-center gap-2.5 text-sm font-bold text-brand-dark-blue">
+                <span class="w-5 h-5 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center flex-shrink-0">
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                {point}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            data-service={service.serviceValue}
+            class="btn-open-modal cursor-pointer mt-auto w-full py-3.5 rounded-xl font-bold uppercase tracking-wider border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white transition-colors"
+          >
+            Book This Service
+          </button>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Recent Workshop Work (Hover Zoom + Lightbox) -->
+  <section class="bg-slate-50 border-y border-slate-200 py-20 px-6 lg:px-16">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-brand-black uppercase tracking-tight">
+          Recent <span class="text-brand-blue">Workshop Jobs</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {workshopPhotos.map((photo) => (
+          <figure
+            class="group bg-white rounded-3xl overflow-hidden border-4 border-white shadow-lg cursor-pointer mechanics-lightbox-item"
+            data-image={photo.src}
+            data-alt={photo.alt}
+          >
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate-200">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 [transform:translateZ(0)]"
+              />
+              <div class="absolute inset-0 bg-brand-dark-blue/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div class="bg-brand-urgent text-white p-4 rounded-full transform scale-50 group-hover:scale-100 transition-transform duration-300 shadow-2xl">
+                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <figcaption class="px-5 py-4 font-black uppercase text-sm tracking-wide text-brand-dark-blue">
+              {photo.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Garage Location & Hours Band -->
+  <section class="bg-brand-dark-blue text-white py-20 px-6 lg:px-16">
+    <div class="max-w-[1400px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+      <div>
+        <p class="text-brand-urgent font-black uppercase tracking-widest text-sm mb-3">Visit or Book Mobile</p>
+        <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tight mb-3">
+          Sparrows Green Rd, Wadhurst, TN5 6ST
+        </h2>
+        <p class="text-blue-100 font-medium text-lg">
+          Garage HQ Hours: Mon–Fri 8am–5:30pm &bull; Sat 9am–1pm &bull; Need towing to the garage? <a href="/recovery" class="underline hover:text-brand-urgent">See our 24/7 recovery service.</a>
+        </p>
+      </div>
+      <button
+        type="button"
+        data-service="General Check-up / Servicing"
+        class="btn-open-modal cursor-pointer shrink-0 bg-brand-urgent hover:bg-orange-600 text-white px-10 py-5 rounded-xl font-black uppercase tracking-wide shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all"
+      >
+        Book Your Vehicle In
+      </button>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="mechanics-lightbox" class="fixed inset-0 z-[120] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 bg-brand-black/95 backdrop-blur-md px-4">
+    <button id="mechanics-lightbox-close" type="button" aria-label="Close image preview" class="absolute top-6 right-6 lg:top-10 lg:right-10 text-white hover:text-brand-urgent cursor-pointer transition-colors p-2 z-50">
+      <svg class="w-10 h-10 md:w-12 md:h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div id="mechanics-lightbox-content" class="relative w-full max-w-5xl max-h-[85vh] flex items-center justify-center transform scale-95 transition-transform duration-300">
+      <img id="mechanics-lightbox-image" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.5)] border-2 border-white/10" />
+    </div>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll('.mechanics-lightbox-item');
+    const lightbox = document.getElementById('mechanics-lightbox');
+    const lightboxImage = document.getElementById('mechanics-lightbox-image') as HTMLImageElement | null;
+    const lightboxContent = document.getElementById('mechanics-lightbox-content');
+    const closeBtn = document.getElementById('mechanics-lightbox-close');
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        const imgSrc = item.getAttribute('data-image');
+        const imgAlt = item.getAttribute('data-alt') || 'Workshop photo';
+        if (imgSrc && lightboxImage) {
+          lightboxImage.src = imgSrc;
+          lightboxImage.alt = imgAlt;
+          lightbox?.classList.remove('opacity-0', 'pointer-events-none');
+          lightboxContent?.classList.remove('scale-95');
+          lightboxContent?.classList.add('scale-100');
+          document.body.classList.add('overflow-hidden');
+        }
+      });
+    });
+
+    function closeLightbox() {
+      lightbox?.classList.add('opacity-0', 'pointer-events-none');
+      lightboxContent?.classList.remove('scale-100');
+      lightboxContent?.classList.add('scale-95');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => {
+        if (lightboxImage) lightboxImage.src = '';
+      }, 300);
+    }
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox?.classList.contains('pointer-events-none')) {
+        closeLightbox();
+      }
+    });
+  </script>
+
+</Layout>

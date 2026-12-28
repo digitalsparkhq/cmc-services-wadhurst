@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const whatWeBuy = [
+  {
+    title: "Runners & Non-Runners",
+    desc: "Engines with blown head gaskets, timing failures, clutch issues, or cars that simply refuse to start."
+  },
+  {
+    title: "MOT Failures & No MOT",
+    desc: "Too expensive to get through another test? We buy vehicles with or without a current MOT certificate."
+  },
+  {
+    title: "Accident-Damaged",
+    desc: "Front-end, rear-end, or panel damage collected safely on our winch-equipped flatbed trailer."
+  },
+  {
+    title: "Vans, 4x4s & Projects",
+    desc: "Used cars, commercial vans, pickup trucks, and unfinished driveway projects cleared promptly."
+  }
+];
+
+const steps = [
+  {
+    num: "01",
+    title: "Send Your Vehicle Details",
+    desc: "Message us your registration, postcode, and whether it runs or has an MOT—takes less than a minute."
+  },
+  {
+    num: "02",
+    title: "Get a Competitive Offer",
+    desc: "We'll reply quickly with a straightforward valuation based on the vehicle's make, condition, and location."
+  },
+  {
+    num: "03",
+    title: "Fast Collection & Handover",
+    desc: "Once agreed, we arrange a convenient pickup time, load your vehicle carefully, and complete payment and paperwork."
+  }
+];
+---
+
+<Layout
+  title="Scrap & Used Car Buyers Wadhurst | CMC Services Ltd"
+  description="Sell your used, damaged, or scrap car in Wadhurst, Sussex & Kent. Runners or non-runners, MOT or no MOT. Fast collection and competitive WhatsApp quotes."
+>
+
+  <!-- Hero -->
+  <section class="relative w-full min-h-[580px] md:min-h-[620px] flex items-center bg-brand-black pt-32 lg:pt-36 pb-14 lg:pb-16">
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="/images/scrap-recovery-dusk.jpeg"
+        alt="Vehicle collected on CMC Services Ltd flatbed truck outside the Wadhurst workshop"
+        class="w-full h-full object-cover object-[50%_58%] opacity-55"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-black/90 via-brand-black/75 to-brand-black/40"></div>
+    </div>
+
+    <div class="relative z-20 max-w-[1400px] mx-auto w-full px-6 lg:px-16">
+      <div class="max-w-3xl">
+        <div class="inline-block bg-brand-urgent text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-widest mb-5 shadow-xl">
+          Runners or Non-Runners &bull; MOT or No MOT
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.06] mb-5">
+          Buyers of Used &amp; <span class="text-brand-urgent">Scrap Vehicles</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-200 font-medium leading-relaxed border-l-4 border-brand-urgent pl-5 mb-8">
+          Unwanted car, van, or MOT failure sitting on the drive? We buy and collect directly across Wadhurst, Sussex, Kent &amp; surrounding areas—fast offers with no hassle.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href="#scrap-quote"
+            class="bg-brand-urgent hover:bg-orange-600 text-white px-8 py-4 rounded-xl font-black uppercase tracking-wide text-center shadow-[0_6px_0_0_#c2410c] active:shadow-none active:translate-y-1 transition-all"
+          >
+            Get a Quick Valuation
+          </a>
+          <a
+            href="tel:07342958605"
+            class="bg-brand-blue hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-black uppercase tracking-wide text-center shadow-[0_6px_0_0_#1e3a8a] active:shadow-none active:translate-y-1 transition-all"
+          >
+            Call 07342 958605
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline Valuation Form + Visual Proof -->
+  <section id="scrap-quote" class="py-24 px-6 lg:px-16 max-w-[1400px] mx-auto bg-brand-white scroll-mt-24">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+      <!-- Left: Form -->
+      <div class="lg:col-span-7 bg-slate-50 border-2 border-slate-200 rounded-[2.5rem] p-8 md:p-12 shadow-xl">
+        <p class="text-brand-urgent font-black uppercase tracking-widest text-xs mb-2">Free No-Obligation Quote</p>
+        <h2 class="text-3xl md:text-4xl font-black text-brand-dark-blue uppercase tracking-tight mb-3">
+          Sell Your Vehicle Today
+        </h2>
+        <p class="text-gray-600 font-medium mb-8">
+          Enter your details below to send straight to us on WhatsApp. Feel free to attach a couple of photos once WhatsApp opens.
+        </p>
+
+        <form id="scrap-whatsapp-form" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <input id="scrap-reg" type="text" placeholder="VEHICLE REG *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-black uppercase focus:outline-none focus:border-brand-blue" />
+            <input id="scrap-make" type="text" placeholder="MAKE & MODEL *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-bold focus:outline-none focus:border-brand-blue" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <input id="scrap-postcode" type="text" placeholder="COLLECTION POSTCODE *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-bold uppercase focus:outline-none focus:border-brand-blue" />
+            <select id="scrap-condition" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-bold focus:outline-none focus:border-brand-blue cursor-pointer">
+              <option value="" disabled selected>CONDITION &amp; MOT *</option>
+              <option value="Runner – With MOT">Runner – With MOT</option>
+              <option value="Runner – No MOT / Failed MOT">Runner – No MOT / Failed MOT</option>
+              <option value="Non-Runner – With MOT">Non-Runner – With MOT</option>
+              <option value="Non-Runner – No MOT">Non-Runner – No MOT</option>
+              <option value="Accident Damaged / Project">Accident Damaged / Project</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <input id="scrap-name" type="text" placeholder="YOUR NAME *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-bold focus:outline-none focus:border-brand-blue" />
+            <input id="scrap-phone" type="tel" placeholder="PHONE NUMBER *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-bold focus:outline-none focus:border-brand-blue" />
+          </div>
+          <textarea id="scrap-notes" rows="3" placeholder="KNOWN FAULTS, MILEAGE, OR ASKING PRICE (OPTIONAL)..." class="w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-4 font-bold focus:outline-none focus:border-brand-blue"></textarea>
+          <button type="submit" class="w-full cursor-pointer bg-brand-urgent hover:bg-orange-600 text-white text-xl font-black uppercase tracking-widest py-5 rounded-xl shadow-[0_8px_0_0_#c2410c] active:shadow-none active:translate-y-2 transition-all">
+            Get My Quote on WhatsApp
+          </button>
+          <p class="text-xs font-bold text-slate-500 text-center uppercase tracking-wider">
+            Competitive offers &bull; Prompt bank transfer payment &bull; Direct doorstep collection
+          </p>
+        </form>
+      </div>
+
+      <!-- Right: Collection Photos -->
+      <div class="lg:col-span-5 grid gap-5">
+        <figure class="rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-slate-100">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/images/scrap-collection-loading.jpeg"
+              alt="Blue Volkswagen Golf loading onto recovery ramps for collection"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-5 py-3.5 text-xs font-black uppercase tracking-wider text-brand-dark-blue">
+            Easy Ramps &amp; Winch Collection
+          </figcaption>
+        </figure>
+        <figure class="rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-slate-100">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src="/images/gallery4.jpg"
+              alt="Front-end damaged Toyota Hilux pickup loaded onto CMC Services Ltd trailer"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="px-5 py-3.5 text-xs font-black uppercase tracking-wider text-brand-dark-blue">
+            Accident-Damaged &amp; Non-Runners Taken
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="bg-brand-dark-blue text-white py-20 px-6 lg:px-16">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-brand-urgent font-black uppercase tracking-widest text-sm mb-2">Simple Process</p>
+        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight">How Selling Works</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {steps.map((step) => (
+          <div class="bg-white/5 border border-white/15 rounded-3xl p-8">
+            <span class="inline-block text-4xl font-black text-brand-urgent mb-4">{step.num}</span>
+            <h3 class="text-xl font-black uppercase tracking-wide mb-3">{step.title}</h3>
+            <p class="text-blue-100 font-medium leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Buy -->
+  <section class="bg-slate-50 border-t border-slate-200 py-20 px-6 lg:px-16">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-brand-black uppercase tracking-tight">
+          Types of Vehicles <span class="text-brand-urgent">We Buy</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {whatWeBuy.map((item) => (
+          <div class="bg-white border-2 border-slate-100 rounded-2xl p-6 shadow-sm">
+            <h3 class="text-lg font-black text-brand-dark-blue uppercase mb-2">{item.title}</h3>
+            <p class="text-gray-600 font-medium text-sm leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const scrapForm = document.getElementById('scrap-whatsapp-form') as HTMLFormElement | null;
+
+    scrapForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const reg = (document.getElementById('scrap-reg') as HTMLInputElement | null)?.value || '';
+      const make = (document.getElementById('scrap-make') as HTMLInputElement | null)?.value || '';
+      const postcode = (document.getElementById('scrap-postcode') as HTMLInputElement | null)?.value || '';
+      const condition = (document.getElementById('scrap-condition') as HTMLSelectElement | null)?.value || '';
+      const name = (document.getElementById('scrap-name') as HTMLInputElement | null)?.value || '';
+      const phone = (document.getElementById('scrap-phone') as HTMLInputElement | null)?.value || '';
+      const notes = (document.getElementById('scrap-notes') as HTMLTextAreaElement | null)?.value || '';
+
+      const rawMessage = `*Scrap / Used Vehicle Valuation Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Make & Model:* ${make}\n*Condition:* ${condition}\n*Collection Postcode:* ${postcode}${notes ? `\n\n*Notes / Asking Price:*\n${notes}` : ''}`;
+
+      window.open(`https://wa.me/447342958605?text=${encodeURIComponent(rawMessage)}`, '_blank');
+      scrapForm.reset();
+    });
+  </script>
+
+</Layout>

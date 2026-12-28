@@ -1,23 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-// Using a high-contrast industrial workshop image
-const contactHeroImage = "https://images.unsplash.com/photo-1504222490345-c075b6008014?q=80&w=1920&auto=format&fit=crop";
 ---
 
-<Layout title="Contact Us | CMC Services Ltd Wadhurst"
-description="Need a reliable mechanic or 24/7 vehicle recovery? Contact CMC Services Ltd in Wadhurst today. We cover Sussex, Kent, and nationwide haulage."
+<Layout
+  title="Contact Us | CMC Services Ltd Wadhurst"
+  description="Book a mechanic, call 24/7 vehicle recovery, or request a quote to sell a used or scrap vehicle in Wadhurst, Sussex & Kent."
 >
-  
-  <section class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-brand-black pt-28">
-    
-    <div class="absolute inset-0 z-0">
-      <img 
-        src="https://images.unsplash.com/photo-1504222490345-c075b6008014?q=80&w=1920&auto=format&fit=crop" 
-        alt="Contact CMC Services Ltd" 
-        class="absolute inset-0 w-full h-full object-cover opacity-60 min-w-full min-h-full"
+
+  <section class="relative w-full min-h-[460px] flex items-center justify-center bg-brand-black pt-32 pb-16">
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="/images/recovery-trailer-cmc.jpeg"
+        alt="CMC Services Ltd recovery truck and flatbed trailer"
+        class="w-full h-full object-cover object-[50%_68%] opacity-55"
       />
-      <div class="absolute inset-0 bg-brand-black/50 z-10"></div>
+      <div class="absolute inset-0 bg-brand-black/55 z-10"></div>
     </div>
 
     <div class="relative z-20 text-center px-6 max-w-4xl mx-auto">
@@ -25,16 +22,16 @@ description="Need a reliable mechanic or 24/7 vehicle recovery? Contact CMC Serv
         Get In <span class="text-brand-urgent">Touch.</span>
       </h1>
       <p class="text-xl md:text-2xl text-brand-white font-bold leading-relaxed drop-shadow-lg">
-        The team keeping Sussex & Kent moving, 24 hours a day, 7 days a week.
+        Mechanics, 24/7 recovery, and used or scrap vehicle buyers across Sussex &amp; Kent.
       </p>
     </div>
   </section>
 
   <section class="py-24 bg-brand-white px-6">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 lg:gap-16 items-start">
-      
+
       <div class="w-full md:w-5/12 lg:w-4/12 flex flex-col gap-8 order-1">
-        
+
         <div class="bg-slate-50 border-2 border-slate-100 rounded-3xl p-8 space-y-6 shadow-xl">
           <div class="flex gap-4">
             <div class="text-brand-blue flex-shrink-0">
@@ -45,10 +42,10 @@ description="Need a reliable mechanic or 24/7 vehicle recovery? Contact CMC Serv
               <p class="text-gray-600 font-bold leading-tight">CMC Services Ltd, Sparrows Green Rd, Wadhurst TN5 6ST</p>
             </div>
           </div>
-          
+
           <div class="flex gap-4 border-t border-slate-200 pt-6">
             <div class="text-brand-blue flex-shrink-0">
-               <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+              <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
             </div>
             <div>
               <h4 class="font-black text-brand-black uppercase tracking-wide mb-1 text-sm">Call Direct</h4>
@@ -70,14 +67,16 @@ description="Need a reliable mechanic or 24/7 vehicle recovery? Contact CMC Serv
         </div>
 
         <div class="h-64 bg-slate-100 rounded-3xl overflow-hidden border-2 border-brand-dark-blue shadow-lg">
-           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2507.260387933756!2d0.3303080373692289!3d51.06674316988294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47df40e5062806cd%3A0xb14db4e64a7d4574!2sSparrow's%20Green%2C%20Wadhurst%20TN5%206ST!5e0!3m2!1sen!2suk!4v1772921757009!5m2!1sen!2suk" class="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700" allowfullscreen="" loading="lazy"></iframe>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2507.260387933756!2d0.3303080373692289!3d51.06674316988294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47df40e5062806cd%3A0xb14db4e64a7d4574!2sSparrow's%20Green%2C%20Wadhurst%20TN5%206ST!5e0!3m2!1sen!2suk!4v1772921757009!5m2!1sen!2suk" class="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700" allowfullscreen="" loading="lazy"></iframe>
         </div>
       </div>
 
       <div class="w-full md:w-7/12 lg:w-[60%] bg-slate-50 border-2 border-slate-100 p-8 md:p-12 rounded-[2.5rem] shadow-2xl order-2">
-        <h2 class="text-3xl font-black text-brand-dark-blue mb-2 uppercase italic">Book a Check-Up</h2>
-        <p class="text-gray-600 mb-8 font-medium border-l-4 border-brand-blue pl-4">Tell us your issue and we'll be in touch.</p>
-        
+        <h2 class="text-3xl font-black text-brand-dark-blue mb-2 uppercase italic">Book or Request a Quote</h2>
+        <p class="text-gray-600 mb-8 font-medium border-l-4 border-brand-blue pl-4">
+          Book a repair, request recovery, or send your reg and postcode for a used/scrap vehicle valuation.
+        </p>
+
         <form id="contact-whatsapp-form" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <input id="contact-name" type="text" placeholder="FULL NAME *" required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold shadow-sm" />
@@ -91,13 +90,35 @@ description="Need a reliable mechanic or 24/7 vehicle recovery? Contact CMC Serv
               <option value="MOT Services">MOT Services</option>
               <option value="Engine Diagnostics">Engine Diagnostics</option>
               <option value="Wet Belt Replacement">Wet Belt Replacement</option>
-              <option value="Brakes & Suspension">Brakes & Suspension</option>
-              <option value="Breakdown / Recovery">Breakdown / Recovery</option>
+              <option value="Brakes & Suspension">Brakes &amp; Suspension</option>
+              <option value="Clutches & Mechanical Repairs">Clutches &amp; Mechanical Repairs</option>
+              <option value="Transporter / 24/7 Recovery">Transporter / 24/7 Recovery</option>
+              <option value="Sell / Scrap My Vehicle">Sell / Scrap My Vehicle</option>
               <option value="Other">Other</option>
             </select>
           </div>
+
+          <!-- Conditional Scrap Fields -->
+          <div id="contact-scrap-fields" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <input id="contact-postcode" type="text" placeholder="COLLECTION POSTCODE *" class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue uppercase font-bold" />
+            <select id="contact-condition" class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold cursor-pointer">
+              <option value="" disabled selected>VEHICLE CONDITION *</option>
+              <option value="Runner – With MOT">Runner – With MOT</option>
+              <option value="Runner – No MOT / Failed MOT">Runner – No MOT / Failed MOT</option>
+              <option value="Non-Runner – With MOT">Non-Runner – With MOT</option>
+              <option value="Non-Runner – No MOT">Non-Runner – No MOT</option>
+              <option value="Accident Damaged / Project">Accident Damaged / Project</option>
+            </select>
+          </div>
+
+          <!-- Conditional Recovery Fields -->
+          <div id="contact-recovery-fields" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <input id="contact-pickup" type="text" placeholder="PICKUP POSTCODE / AREA *" class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold" />
+            <input id="contact-dropoff" type="text" placeholder="DROP-OFF POSTCODE (OPTIONAL)" class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold" />
+          </div>
+
           <textarea id="contact-desc" rows="4" placeholder="DESCRIBE THE ISSUE..." required class="bg-white border-2 border-slate-200 rounded-xl px-4 py-4 focus:outline-none focus:border-brand-blue font-bold w-full"></textarea>
-          <button type="submit" class="w-full cursor-pointer bg-brand-blue text-brand-white text-2xl font-black uppercase tracking-widest py-5 rounded-xl shadow-[0_8px_0_0_#1e3a8a] active:shadow-none active:translate-y-2 transition-all hover:bg-blue-700">
+          <button id="contact-submit-btn" type="submit" class="w-full cursor-pointer bg-brand-blue text-brand-white text-xl md:text-2xl font-black uppercase tracking-widest py-5 rounded-xl shadow-[0_8px_0_0_#1e3a8a] active:shadow-none active:translate-y-2 transition-all hover:bg-blue-700">
             Submit Booking Request
           </button>
         </form>
@@ -107,35 +128,77 @@ description="Need a reliable mechanic or 24/7 vehicle recovery? Contact CMC Serv
   </section>
 
   <script>
-  // Cast the form to HTMLFormElement for TypeScript
-  const contactForm = document.getElementById('contact-whatsapp-form') as HTMLFormElement;
+    const contactForm = document.getElementById('contact-whatsapp-form') as HTMLFormElement | null;
+    const serviceSelect = document.getElementById('contact-service') as HTMLSelectElement | null;
+    const scrapFields = document.getElementById('contact-scrap-fields');
+    const recoveryFields = document.getElementById('contact-recovery-fields');
+    const postcodeInput = document.getElementById('contact-postcode') as HTMLInputElement | null;
+    const conditionSelect = document.getElementById('contact-condition') as HTMLSelectElement | null;
+    const pickupInput = document.getElementById('contact-pickup') as HTMLInputElement | null;
+    const dropoffInput = document.getElementById('contact-dropoff') as HTMLInputElement | null;
+    const descInput = document.getElementById('contact-desc') as HTMLTextAreaElement | null;
+    const submitBtn = document.getElementById('contact-submit-btn');
 
-  contactForm?.addEventListener('submit', (e) => {
-    e.preventDefault(); // Prevent standard page reload
+    function updateContactFields() {
+      const value = serviceSelect?.value || '';
+      const isScrap = value === 'Sell / Scrap My Vehicle';
+      const isRecovery = value === 'Transporter / 24/7 Recovery';
 
-    // Grab all values using TypeScript casting
-    const name = (document.getElementById('contact-name') as HTMLInputElement)?.value || '';
-    const phone = (document.getElementById('contact-phone') as HTMLInputElement)?.value || '';
-    const reg = (document.getElementById('contact-reg') as HTMLInputElement)?.value || '';
-    const service = (document.getElementById('contact-service') as HTMLSelectElement)?.value || '';
-    const desc = (document.getElementById('contact-desc') as HTMLTextAreaElement)?.value || '';
+      scrapFields?.classList.toggle('hidden', !isScrap);
+      if (postcodeInput) postcodeInput.required = isScrap;
+      if (conditionSelect) conditionSelect.required = isScrap;
 
-    // Format the message
-    const rawMessage = `*Website Booking Request— Contact*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Service Required:* ${service}\n\n*Issue Description:*\n${desc}`;
+      recoveryFields?.classList.toggle('hidden', !isRecovery);
+      if (pickupInput) pickupInput.required = isRecovery;
 
-    // Safely encode the message for the URL
-    const encodedMessage = encodeURIComponent(rawMessage);
+      if (descInput) {
+        descInput.required = !isScrap;
+        descInput.placeholder = isScrap
+          ? 'MAKE/MODEL, ANY KNOWN ISSUES OR ASKING PRICE (OPTIONAL)...'
+          : isRecovery
+            ? 'VEHICLE TYPE & DOES IT ROLL/START?...'
+            : 'DESCRIBE THE ISSUE...';
+      }
 
-    const whatsappNumber = "447342958605";
-    
-    // Create the final URL
-    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      if (submitBtn) {
+        submitBtn.textContent = isScrap
+          ? 'Send Valuation Request'
+          : isRecovery
+            ? 'Request Recovery / Transport'
+            : 'Submit Booking Request';
+      }
+    }
 
-    // Open WhatsApp in a new tab
-    window.open(whatsappURL, '_blank');
+    serviceSelect?.addEventListener('change', updateContactFields);
 
-    // Clear the form
-    contactForm.reset();
-  });
-</script>
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = (document.getElementById('contact-name') as HTMLInputElement | null)?.value || '';
+      const phone = (document.getElementById('contact-phone') as HTMLInputElement | null)?.value || '';
+      const reg = (document.getElementById('contact-reg') as HTMLInputElement | null)?.value || '';
+      const service = serviceSelect?.value || '';
+      const desc = descInput?.value || '';
+
+      let rawMessage = '';
+
+      if (service === 'Sell / Scrap My Vehicle') {
+        const postcode = postcodeInput?.value || '';
+        const condition = conditionSelect?.value || '';
+        rawMessage = `*Scrap / Used Vehicle Valuation — Contact Page*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Condition:* ${condition}\n*Postcode:* ${postcode}${desc ? `\n\n*Details:*\n${desc}` : ''}`;
+      } else if (service === 'Transporter / 24/7 Recovery') {
+        const pickup = pickupInput?.value || '';
+        const dropoff = dropoffInput?.value || 'To be confirmed';
+        rawMessage = `*Recovery / Transport Request — Contact Page*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Pickup:* ${pickup}\n*Drop-off:* ${dropoff}\n\n*Details:*\n${desc}`;
+      } else {
+        rawMessage = `*Website Booking Request — Contact*\n\n*Name:* ${name}\n*Phone:* ${phone}\n\n*Vehicle Reg:* ${reg}\n*Service Required:* ${service}\n\n*Issue Description:*\n${desc}`;
+      }
+
+      const whatsappURL = `https://wa.me/447342958605?text=${encodeURIComponent(rawMessage)}`;
+      window.open(whatsappURL, '_blank');
+
+      contactForm.reset();
+      updateContactFields();
+    });
+  </script>
 </Layout>
