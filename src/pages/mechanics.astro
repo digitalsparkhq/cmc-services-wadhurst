@@ -9,10 +9,10 @@ const services = [
     points: ["Oil & filter changes", "Interim & full servicing", "Fluid & safety inspections"]
   },
   {
-    title: "MOT Services",
+    title: "MOT Testing & Prep",
     serviceValue: "MOT Services",
-    desc: "We handle the full process from start to finish: pre-MOT checks, carrying out any needed repairs, and putting your vehicle through its test at a trusted MOT centre.",
-    points: ["Pre-MOT checks & prep", "MOT failure repairs", "Full drop-off & test handling"]
+    desc: "We take care of the entire process including MOT testing—from pre-MOT checks and carrying out any required repairs straight through to the test itself.",
+    points: ["MOT testing arranged & handled", "Pre-MOT checks & prep", "MOT failure repairs"]
   },
   {
     title: "Engine Diagnostics",
@@ -23,8 +23,8 @@ const services = [
   {
     title: "Wet Belt Replacement",
     serviceValue: "Wet Belt Replacement",
-    desc: "Careful timing and wet belt replacement for EcoBoost and high-demand engines, carried out cleanly with correct locking tools and fresh oil & filter.",
-    points: ["EcoBoost & wet belt kits", "Oil strainer & sump inspection", "Accurate timing lock-up"]
+    desc: "Very competitive pricing on wet belt replacements, including Ford Transits and other wet belt engines—carried out thoroughly with all genuine parts used and no corners cut.",
+    points: ["Very competitive pricing", "All genuine parts used", "No corners cut"]
   },
   {
     title: "Brakes & Suspension",
@@ -36,20 +36,25 @@ const services = [
     title: "Clutches & Mechanical Repairs",
     serviceValue: "Clutches & Mechanical Repairs",
     desc: "From worn clutches and dual-mass flywheels to larger engine work, cooling faults, and mechanical jobs that need proper workshop tooling.",
-    points: ["Clutch & flywheel replacement", "Timing belts & water pumps", "General engine & chassis repairs"]
+    points: ["Clutch & flywheel replacement", "Timing belts, chains & water pumps", "General engine & chassis repairs"]
   }
 ];
 
 const workshopPhotos = [
   {
     src: "/images/gallery5.jpeg",
-    alt: "Brand new Ford wet belt installed by CMC Services Ltd in Wadhurst",
+    alt: "Brand new wet belt installed by CMC Services Ltd in Wadhurst",
     caption: "Wet Belt Replacement"
+  },
+  {
+    src: "/images/mechanics-engine-timing-chain.jpg",
+    alt: "Timing chain and engine work carried out at CMC Services Ltd",
+    caption: "Timing & Engine Work"
   },
   {
     src: "/images/gallery1.jpg",
     alt: "Camshaft and timing belt inspection at CMC Services Ltd",
-    caption: "Timing & Engine Work"
+    caption: "Camshaft & Timing Inspection"
   },
   {
     src: "/images/gallery3.jpeg",
@@ -60,11 +65,11 @@ const workshopPhotos = [
 ---
 
 <Layout
-  title="Mechanics & Car Repairs Wadhurst | CMC Services Ltd"
-  description="Workshop and mobile mechanics in Wadhurst serving Sussex & Kent. General servicing, MOT prep, engine diagnostics, wet belt replacement, brakes & clutches."
+  title="Mechanics, MOT Testing & Car Repairs Wadhurst | CMC Services Ltd"
+  description="Workshop and mobile mechanics in Wadhurst serving Sussex & Kent. Servicing, MOT testing & prep, engine diagnostics, genuine-parts wet belt replacement, brakes & clutches."
 >
 
-  <!-- Hero (locked to match recovery & scrap-cars height on desktop) -->
+  <!-- Hero -->
   <section class="relative w-full min-h-[580px] md:min-h-[620px] flex items-center bg-brand-black pt-32 lg:pt-36 pb-14 lg:pb-16">
     <div class="absolute inset-0 z-0 overflow-hidden bg-brand-black">
       <img
@@ -86,7 +91,7 @@ const workshopPhotos = [
             Mechanics &amp; <span class="text-brand-blue">Repairs</span>
           </h1>
           <p class="text-lg md:text-xl text-gray-200 font-medium leading-relaxed border-l-4 border-brand-urgent pl-5 mb-8">
-            Reliable garage servicing, diagnostics, and mechanical repairs from our Wadhurst workshop—plus mobile call-outs across Sussex &amp; Kent.
+            Reliable garage servicing, MOT testing, diagnostics, and mechanical repairs from our Wadhurst workshop—plus mobile call-outs across Sussex &amp; Kent.
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
             <button
@@ -105,12 +110,11 @@ const workshopPhotos = [
           </div>
         </div>
 
-        <!-- Crisp framed photo card (prevents zooming/stretching portrait engine shot) -->
         <div class="lg:col-span-5 flex lg:justify-end">
           <div class="w-full max-w-[300px] lg:max-w-[310px] rounded-3xl overflow-hidden border-4 border-white/20 shadow-2xl bg-slate-900 aspect-[4/5]">
             <img
               src="/images/gallery5.jpeg"
-              alt="Brand new Ford wet belt fitted by CMC Services Ltd in Wadhurst"
+              alt="Brand new wet belt fitted by CMC Services Ltd in Wadhurst"
               class="w-full h-full object-cover object-center [transform:translateZ(0)]"
             />
           </div>
@@ -130,7 +134,7 @@ const workshopPhotos = [
         What We <span class="text-brand-blue">Repair &amp; Service</span>
       </h2>
       <p class="text-gray-600 font-medium text-lg">
-        Clear diagnostics, straightforward advice, and quality parts—whether it's routine maintenance or a bigger workshop job.
+        Clear diagnostics, straightforward advice, and quality parts—whether it's routine maintenance, MOT testing, or a bigger workshop job.
       </p>
     </div>
 
@@ -163,7 +167,7 @@ const workshopPhotos = [
     </div>
   </section>
 
-  <!-- Recent Workshop Work (Hover Zoom + Lightbox) -->
+  <!-- Recent Workshop Work (2x2 Grid + Hover Zoom + Lightbox) -->
   <section class="bg-slate-50 border-y border-slate-200 py-20 px-6 lg:px-16">
     <div class="max-w-[1400px] mx-auto">
       <div class="text-center mb-12">
@@ -171,7 +175,7 @@ const workshopPhotos = [
           Recent <span class="text-brand-blue">Workshop Jobs</span>
         </h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
         {workshopPhotos.map((photo) => (
           <figure
             class="group bg-white rounded-3xl overflow-hidden border-4 border-white shadow-lg cursor-pointer mechanics-lightbox-item"
@@ -210,7 +214,10 @@ const workshopPhotos = [
           Sparrows Green Rd, Wadhurst, TN5 6ST
         </h2>
         <p class="text-blue-100 font-medium text-lg">
-          Garage HQ Hours: Mon–Fri 8am–5:30pm &bull; Sat 9am–1pm &bull; Need towing to the garage? <a href="/recovery" class="underline hover:text-brand-urgent">See our 24/7 recovery service.</a>
+          Garage HQ Hours: Mon–Fri 8am–5:30pm &bull; Sat 9am–1pm
+        </p>
+        <p class="text-blue-200 font-semibold text-sm mt-3 uppercase tracking-wider">
+          Other Services: <a href="/recovery" class="underline hover:text-brand-urgent">Transporter &amp; Recovery</a> &bull; <a href="/scrap-cars" class="underline hover:text-brand-urgent">Used &amp; Scrap Vehicles</a>
         </p>
       </div>
       <button

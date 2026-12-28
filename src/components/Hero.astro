@@ -6,9 +6,19 @@ const slides = [
     position: "object-[50%_68%]"
   },
   {
-    src: "/images/scrap-recovery-dusk.jpeg",
-    alt: "CMC Services Ltd vehicle collection outside the Wadhurst workshop at dusk",
-    position: "object-[50%_58%]"
+    src: "/images/mechanics-engine-timing-chain.jpg",
+    alt: "Timing chain and engine rebuild work at CMC Services Ltd Wadhurst",
+    position: "object-[50%_38%]"
+  },
+  {
+    src: "/images/scrap-transit-dusk.jpg",
+    alt: "CMC Services Ltd recovery truck loaded with a collected vehicle at dusk",
+    position: "object-[50%_52%]"
+  },
+  {
+    src: "/images/gallery3.jpeg",
+    alt: "New Blue Print clutch assembly fitted by CMC Services Ltd mechanics",
+    position: "object-center"
   },
   {
     src: "/images/gallery6.jpeg",
@@ -20,7 +30,7 @@ const slides = [
 
 <section id="home" class="relative w-full min-h-[92vh] flex flex-col justify-center bg-brand-black pt-32 lg:pt-36 pb-12 lg:pb-16">
 
-  <!-- Background Slides (overflow-hidden lives here so text can never clip) -->
+  <!-- Background Slides -->
   <div class="absolute inset-0 z-0 bg-brand-black overflow-hidden">
     {slides.map((slide, index) => (
       <img
@@ -29,7 +39,7 @@ const slides = [
         class={`hero-slide absolute inset-0 w-full h-full object-cover ${slide.position} transition-opacity duration-1000 ease-in-out ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
       />
     ))}
-    <div class="absolute inset-0 bg-brand-black/70 z-10"></div>
+    <div class="absolute inset-0 bg-brand-black/72 z-10"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-brand-black/90 via-transparent to-transparent z-10"></div>
   </div>
 
@@ -66,26 +76,49 @@ const slides = [
       </div>
     </div>
 
-    <!-- Bottom Row: Quick Pillar Links + Live Status Badge -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 pt-2">
-      <div class="flex flex-wrap gap-2.5 sm:gap-3">
-        <a href="#mechanics" class="bg-white/10 hover:bg-brand-blue border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors">
-          01 &bull; Mechanics &amp; Repairs
-        </a>
-        <a href="#recovery" class="bg-white/10 hover:bg-brand-blue border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors">
-          02 &bull; Transporter &amp; Recovery
-        </a>
-        <a href="#scrap-cars" class="bg-white/10 hover:bg-brand-urgent border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors">
-          03 &bull; Used &amp; Scrap Vehicles
-        </a>
-      </div>
+    <!-- Bottom Row: Direct Links to All 3 Dedicated Service Pages + Live Status Badge -->
+    <div class="pt-2">
+      <p class="text-[11px] font-black uppercase tracking-[0.2em] text-blue-200 mb-3">
+        Explore Our 3 Dedicated Service Pages
+      </p>
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:max-w-3xl">
+          <a
+            href="/mechanics"
+            class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-brand-blue border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-black uppercase tracking-wider px-4 py-3.5 rounded-xl transition-colors"
+          >
+            <span>01 &bull; Mechanics &amp; Repairs</span>
+            <svg class="w-4 h-4 shrink-0 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a
+            href="/recovery"
+            class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-brand-blue border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-black uppercase tracking-wider px-4 py-3.5 rounded-xl transition-colors"
+          >
+            <span>02 &bull; Transporter &amp; Recovery</span>
+            <svg class="w-4 h-4 shrink-0 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a
+            href="/scrap-cars"
+            class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-brand-urgent border border-white/25 backdrop-blur-sm text-white text-xs sm:text-sm font-black uppercase tracking-wider px-4 py-3.5 rounded-xl transition-colors"
+          >
+            <span>03 &bull; Used &amp; Scrap Vehicles</span>
+            <svg class="w-4 h-4 shrink-0 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
 
-      <div class="hidden md:inline-flex items-center gap-3 self-start lg:self-auto bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-2xl shadow-2xl shrink-0">
-        <span class="relative flex h-3.5 w-3.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-green-500"></span>
-        </span>
-        <span class="text-brand-white font-bold tracking-widest text-xs sm:text-sm uppercase whitespace-nowrap">24/7 Recovery Active</span>
+        <div class="hidden md:inline-flex items-center gap-3 self-start lg:self-auto bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-2xl shadow-2xl shrink-0">
+          <span class="relative flex h-3.5 w-3.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-green-500"></span>
+          </span>
+          <span class="text-brand-white font-bold tracking-widest text-xs sm:text-sm uppercase whitespace-nowrap">24/7 Recovery Active</span>
+        </div>
       </div>
     </div>
   </div>
@@ -106,6 +139,6 @@ const slides = [
   }
 
   if (slides.length > 1) {
-    setInterval(nextSlide, 6000);
+    setInterval(nextSlide, 5500);
   }
 </script>

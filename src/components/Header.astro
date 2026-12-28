@@ -35,6 +35,7 @@ const serviceLinks = [
               class="nav-link flex items-center gap-1.5 hover:text-brand-urgent transition-colors whitespace-nowrap uppercase font-bold cursor-pointer py-2"
             >
               Services
+              <span class="inline-flex items-center justify-center bg-brand-urgent text-white text-[10px] font-black leading-none px-1.5 py-0.5 rounded-full">3</span>
               <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" id="services-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
               </svg>
@@ -108,7 +109,7 @@ const serviceLinks = [
     </button>
 
     <nav class="flex flex-col space-y-6 text-xl font-black text-white uppercase tracking-wider">
-      <a href="/" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">Home</a>
+      <a href="/" data-nav-path="/" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">Home</a>
 
       <!-- Mobile Collapsible Services Accordion -->
       <div class="border-b-2 border-white/10 pb-3">
@@ -119,7 +120,10 @@ const serviceLinks = [
           aria-controls="mobile-services-list"
           class="w-full flex items-center justify-between text-left uppercase tracking-wider hover:text-brand-urgent transition-colors cursor-pointer"
         >
-          <span>Services</span>
+          <span class="flex items-center gap-2.5">
+  Services
+  <span class="inline-flex items-center justify-center bg-brand-urgent text-white text-[10px] font-black tracking-wider px-2 py-0.5 rounded-full">3 Pages</span>
+</span>
           <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-white/10 text-brand-urgent shrink-0">
             <svg
               id="mobile-services-chevron"
@@ -145,8 +149,8 @@ const serviceLinks = [
       </div>
 
       <a href="/#reviews" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">Reviews</a>
-      <a href="/about" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">About</a>
-      <a href="/contact" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">Contact</a>
+      <a href="/about" data-nav-path="/about" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">About</a>
+<a href="/contact" data-nav-path="/contact" class="nav-link border-b-2 border-white/10 pb-3 hover:text-brand-urgent transition-colors">Contact</a>
     </nav>
 
     <a href="tel:07342958605" class="mt-8 bg-brand-urgent text-white text-center font-black uppercase tracking-wide py-4 rounded-xl shadow-lg">
@@ -242,7 +246,7 @@ const serviceLinks = [
 
   if (currentPath === '/') {
     const sections = document.querySelectorAll('section[id]');
-    const options = { threshold: 0.4, rootMargin: '-15% 0px -65% 0px' };
+    const options = { threshold: 0, rootMargin: '-20% 0px -70% 0px' };
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

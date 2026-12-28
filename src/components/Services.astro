@@ -7,8 +7,8 @@ const mechanicServices = [
     id: "servicing"
   },
   {
-    title: "MOT Services",
-    desc: "We handle the full process—pre-MOT checks, repairing any failures, and taking it through the test at a highly recommended MOT centre.",
+    title: "MOT Testing & Prep",
+    desc: "We take care of the entire process including MOT testing—from pre-MOT checks and failure repairs straight through to the test itself.",
     icon: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>`,
     id: "mot"
   },
@@ -20,7 +20,7 @@ const mechanicServices = [
   },
   {
     title: "Wet Belt Replacement",
-    desc: "Reliable and professional replacement for EcoBoost and high-demand wet belt engines.",
+    desc: "Very competitive pricing on wet belt replacements—carried out properly with all genuine parts used and no corners cut.",
     icon: `<svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>`,
     id: "wet-belt"
   },
@@ -35,8 +35,8 @@ const mechanicServices = [
 const recoveryPoints = [
   "24/7 roadside breakdowns & emergency recovery",
   "Cars, vans, 4x4s, plant & site machinery",
-  "Winch-equipped flatbed trailer for non-runners",
-  "Local Sussex & Kent, nationwide & European haulage"
+  "Winch-equipped recovery truck & triple-axle flatbed trailer",
+  "Used for both recovery & nationwide/European transport"
 ];
 
 const scrapPoints = [
@@ -67,7 +67,7 @@ const scrapWhatsAppUrl =
         </h2>
       </div>
       <p class="text-lg text-gray-600 max-w-md font-medium leading-relaxed">
-        From routine servicing at our Wadhurst Service Centre to mobile call-outs and complex engine repairs.
+        From routine servicing and MOT testing at our Wadhurst Service Centre to mobile call-outs and complex engine repairs.
       </p>
     </div>
 
@@ -100,16 +100,16 @@ const scrapWhatsAppUrl =
       >
         <img
           src="/images/gallery5.jpeg"
-          alt="New timing belt installed at CMC Services Ltd Wadhurst"
+          alt="New wet belt installed at CMC Services Ltd Wadhurst"
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           loading="lazy"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-brand-black/95 via-brand-black/60 to-brand-black/20"></div>
         <div class="relative z-10 p-8 text-white">
-          <p class="text-xs font-black uppercase tracking-widest text-brand-urgent mb-2">Full Workshop Overview</p>
+          <p class="text-xs font-black uppercase tracking-widest text-brand-urgent mb-2">Dedicated Page &bull; 1 of 3</p>
           <h3 class="text-2xl font-black uppercase tracking-wide mb-3">See All Repair Services</h3>
           <span class="inline-flex items-center gap-2 font-black uppercase tracking-wider text-sm text-white group-hover:text-brand-urgent transition-colors">
-            Explore Mechanics &amp; Repairs
+            Visit Mechanics &amp; Repairs Page
             <svg class="w-5 h-5 transform group-hover:translate-x-1.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -137,7 +137,7 @@ const scrapWhatsAppUrl =
           Transporter &amp; <span class="text-brand-urgent">Recovery</span>
         </h2>
         <p class="text-lg md:text-xl text-blue-100 font-medium leading-relaxed mb-8">
-          Broken down roadside or need a vehicle moved across the UK or Europe? We operate reliable, winch-equipped transport around the clock for cars, vans, and machinery.
+          Broken down roadside or need a vehicle moved across the UK or Europe? Both our winch-equipped recovery truck and triple-axle flatbed trailer are used around the clock for safe transport and recovery of cars, vans, and machinery.
         </p>
 
         <ul class="space-y-4 mb-10">
@@ -164,7 +164,7 @@ const scrapWhatsAppUrl =
             href="/recovery"
             class="border-2 border-white/40 hover:border-white hover:bg-white/10 text-white px-8 py-4 rounded-xl font-black uppercase tracking-wide text-center transition-all inline-flex items-center justify-center gap-2"
           >
-            View Recovery Page
+            Visit Recovery Page
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -208,21 +208,21 @@ const scrapWhatsAppUrl =
   <section id="scrap-cars" class="relative bg-slate-50 border-y border-slate-200 py-24 overflow-hidden scroll-mt-28">
     <div class="max-w-[1400px] mx-auto px-6 lg:px-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-      <!-- Photo Grid Side (Left on Desktop for alternating rhythm) -->
+      <!-- Photo Grid Side -->
       <div class="grid grid-cols-2 gap-4 order-2 lg:order-1">
         <div class="col-span-2 rounded-3xl overflow-hidden border-4 border-white shadow-2xl aspect-[16/10] bg-slate-200">
           <img
             src="/images/scrap-recovery-dusk.jpeg"
-            alt="Hatchback collected on CMC Services Ltd flatbed truck outside the workshop"
+            alt="Hatchback collected on CMC Services Ltd recovery truck outside the workshop"
             class="w-full h-full object-cover object-[50%_58%]"
             loading="lazy"
           />
         </div>
         <div class="rounded-2xl overflow-hidden border-4 border-white shadow-xl aspect-[4/3] bg-slate-200">
           <img
-            src="/images/scrap-collection-loading.jpeg"
-            alt="Blue Volkswagen Golf loading onto recovery ramps for collection"
-            class="w-full h-full object-cover object-center"
+            src="/images/scrap-transit-dusk.jpg"
+            alt="CMC Services Ltd Ford Transit recovery truck with collected vehicle beside trailer"
+            class="w-full h-full object-cover object-[50%_52%]"
             loading="lazy"
           />
         </div>
@@ -236,7 +236,7 @@ const scrapWhatsAppUrl =
         </div>
       </div>
 
-      <!-- Copy Side (Right on Desktop) -->
+      <!-- Copy Side -->
       <div class="order-1 lg:order-2">
         <div class="inline-flex items-center gap-3 text-brand-urgent font-black tracking-widest uppercase text-sm mb-5">
           <span class="w-10 h-[3px] bg-brand-urgent rounded-full"></span>
@@ -275,7 +275,7 @@ const scrapWhatsAppUrl =
             href="/scrap-cars"
             class="bg-brand-blue hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-black uppercase tracking-wide text-center shadow-[0_6px_0_0_#1e3a8a] active:shadow-none active:translate-y-1 transition-all inline-flex items-center justify-center gap-2"
           >
-            Sell Your Vehicle
+            Visit Scrap Cars Page
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
